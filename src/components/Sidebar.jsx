@@ -1,20 +1,26 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import SocialLinks from './SocialLinks'
 
 const navLinks = [
-  { label: 'HOME', href: '#home' },
-  { label: 'PROJECTS', href: '#projects' },
+  { label: 'HOME', href: '#home', id: 'home' },
+  { label: 'ABOUT', href: '#about', id: 'about' },
+  { label: 'PROJECTS', href: '#projects', id: 'projects' },
 ]
 
-function NavLink({ label, href, active, onClick }) {
+function scrollToSection(id) {
+  const el = document.getElementById(id)
+  if (!el) return
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
+
+function NavLink({ label, id, active, onClick }) {
   return (
-    <a
-      href={href}
-      onClick={onClick}
+    <button
+      onClick={() => onClick(id)}
       className={`
         group relative flex items-center gap-3
         text-xs tracking-[0.25em] font-light
-        transition-all duration-300
+        transition-all duration-300 text-left
         ${active ? 'text-[#f5f5f5]' : 'text-[#888] hover:text-[#ccc]'}
       `}
       aria-current={active ? 'page' : undefined}
@@ -27,13 +33,41 @@ function NavLink({ label, href, active, onClick }) {
         aria-hidden="true"
       />
       {label}
-    </a>
+    </button>
   )
 }
 
 export default function Sidebar() {
   const [active, setActive] = useState('HOME')
   const [menuOpen, setMenuOpen] = useState(false)
+
+  // Highlight nav link based on scroll position
+  useEffect(() => {
+    const handleScroll = () => {
+      for (let i = navLinks.length - 1; i >= 0; i--) {
+        const el = document.getElementById(navLinks[i].id)
+        if (!el) continue
+        if (window.scrollY >= el.offsetTop - 200) {
+          setActive(navLinks[i].label)
+          break
+        }
+      }
+    }
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const handleDesktopClick = (id) => {
+    setActive(navLinks.find(l => l.id === id)?.label ?? active)
+    scrollToSection(id)
+  }
+
+  const handleMobileClick = (id) => {
+    setActive(navLinks.find(l => l.id === id)?.label ?? active)
+    setMenuOpen(false)
+    // slight delay so the overlay fades before scrolling
+    setTimeout(() => scrollToSection(id), 300)
+  }
 
   return (
     <>
@@ -42,29 +76,23 @@ export default function Sidebar() {
         className="hidden lg:flex flex-col justify-between fixed left-0 top-0 h-full w-[200px] px-10 py-12 z-40"
         aria-label="Primary navigation"
       >
-        {/* Logo / brand mark */}
         <div className="animate-fade-in">
           <span className="text-[10px] tracking-[0.35em] text-[#777] font-light uppercase">
             Portfolio
           </span>
         </div>
 
-        {/* Nav links */}
         <nav className="flex flex-col gap-6" aria-label="Site navigation">
           {navLinks.map((link) => (
             <NavLink
               key={link.label}
               {...link}
               active={active === link.label}
-              onClick={(e) => {
-                e.preventDefault()
-                setActive(link.label)
-              }}
+              onClick={handleDesktopClick}
             />
           ))}
         </nav>
 
-        {/* Social icons */}
         <div className="animate-fade-in-slow">
           <SocialLinks orientation="vertical" />
         </div>
@@ -83,20 +111,14 @@ export default function Sidebar() {
           aria-expanded={menuOpen}
         >
           <span className="flex flex-col gap-[5px]">
-            <span
-              className={`block h-px w-5 bg-current transition-all duration-300 origin-center ${menuOpen ? 'rotate-45 translate-y-[7px]' : ''}`}
-            />
-            <span
-              className={`block h-px w-5 bg-current transition-all duration-300 ${menuOpen ? 'opacity-0 scale-x-0' : ''}`}
-            />
-            <span
-              className={`block h-px w-5 bg-current transition-all duration-300 origin-center ${menuOpen ? '-rotate-45 -translate-y-[7px]' : ''}`}
-            />
+            <span className={`block h-px w-5 bg-current transition-all duration-300 origin-center ${menuOpen ? 'rotate-45 translate-y-[7px]' : ''}`} />
+            <span className={`block h-px w-5 bg-current transition-all duration-300 ${menuOpen ? 'opacity-0 scale-x-0' : ''}`} />
+            <span className={`block h-px w-5 bg-current transition-all duration-300 origin-center ${menuOpen ? '-rotate-45 -translate-y-[7px]' : ''}`} />
           </span>
         </button>
       </header>
 
-      {/* ── Mobile dropdown menu ── */}
+      {/* ── Mobile overlay menu ── */}
       <div
         className={`
           lg:hidden fixed inset-0 z-40 bg-[#050505]/95 backdrop-blur-md
@@ -108,20 +130,16 @@ export default function Sidebar() {
       >
         <nav className="flex flex-col items-center gap-8" aria-label="Mobile navigation">
           {navLinks.map((link) => (
-            <a
+            <button
               key={link.label}
-              href={link.href}
-              onClick={() => {
-                setActive(link.label)
-                setMenuOpen(false)
-              }}
+              onClick={() => handleMobileClick(link.id)}
               className={`
                 text-sm tracking-[0.3em] font-light transition-colors duration-200
                 ${active === link.label ? 'text-[#f5f5f5]' : 'text-[#888] hover:text-[#ccc]'}
               `}
             >
               {link.label}
-            </a>
+            </button>
           ))}
         </nav>
 
