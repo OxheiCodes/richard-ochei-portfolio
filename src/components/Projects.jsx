@@ -70,16 +70,6 @@ const projects = [
   },
   {
     id: 4,
-    title: 'Weather Dashboard',
-    description:
-      'A clean weather app with geolocation, 7-day forecasts, and animated weather condition visuals.',
-    tags: ['React', 'OpenWeather API', 'Chart.js'],
-    image: 'https://images.unsplash.com/photo-1504608524841-42584120d285?w=800&q=80',
-    liveUrl: '#',
-    githubUrl: '#',
-  },
-  {
-    id: 5,
     title: 'Social Media Analytics',
     description:
       'A data-driven dashboard that aggregates and visualises engagement metrics across platforms.',
@@ -87,6 +77,16 @@ const projects = [
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80',
     liveUrl: '#',
     githubUrl: '#',
+  },
+  {
+    id: 5,
+    title: 'Weather Dashboard',
+    description:
+      'A clean weather app with geolocation, 3-day forecasts, and animated weather condition visuals.',
+    tags: ['React', 'OpenWeather API', 'Chart.js'],
+    image: '/weatherapp.jpg',
+    liveUrl: '#',
+    githubUrl: 'https://github.com/OxheiCodes/Weather-Dashboard-App',
   },
   {
     id: 6,
