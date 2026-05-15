@@ -70,11 +70,11 @@ const projects = [
   },
   {
     id: 4,
-    title: 'Social Media Analytics',
+    title: 'Blog Platform',
     description:
-      'A data-driven dashboard that aggregates and visualises engagement metrics across platforms.',
-    tags: ['Vue.js', 'D3.js', 'Python', 'FastAPI'],
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80',
+      'A full-stack blogging platform with post creation, editing, and deletion powered by a REST API backend.',
+    tags: ['React', 'Node.js', 'REST API', 'CSS'],
+    image: '/blog.png',
     liveUrl: '#',
     githubUrl: '#',
   },
